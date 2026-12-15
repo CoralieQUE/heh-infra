@@ -1,0 +1,7 @@
+# Journal d'usage de l'IA
+
+| Date et étape | Outil IA et objectif du prompt | Ce que j'ai retenu | Ce que j'ai vérifié, modifié ou rejeté |
+| :--- | :--- | :--- | :--- |
+| 14 décembre 2026 — Fiche 1 | Gemini : définir les règles du `.gitignore` et structurer le script d'amorçage des buckets S3 | Exclure `.terraform/`, les fichiers d'état (`*.tfstate`) et les identifiants tout en conservant les `.tfvars` ; les buckets d'état doivent exister avant le premier `terraform init` | J'ai relu les exclusions du `.gitignore`, puis vérifié et exécuté le script de création des buckets localement |
+| 14 décembre 2026 — Fiche 2 (composants & module) | Gemini : Comprendre la séparation network/application, `terraform_remote_state` et la réutilisation des variables pour `dev` (puis `staging`/`prod`). | Isoler l'état par composant dans S3, lire `vpc_id` et `public_subnets[0]` via `terraform_remote_state`, et passer les paramètres par variables/`.tfvars`. | J'ai écrit et vérifié mes fichiers (`fmt`, `init`, `validate`, `plan`, `apply`) et contrôlé les ressources dans la console AWS. |
+| 14 décembre 2026 — Fiche 2 (débogage & destruction) | Gemini : Diagnostiquer l'erreur `InvalidParameterValue` sur la description du Security Group et vérifier l'ordre de destruction. | AWS rejette les accents dans la description du Security Group ; il faut détruire `application` avant `network` pour éviter les dépendances restantes. | J'ai retiré l'accent dans la description, relancé `apply`, testé la page `heh - dev`, puis exécuté `terraform destroy` dans l'ordre inverse. |
