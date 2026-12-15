@@ -1,0 +1,21 @@
+# Répertoires internes de Terraform
+.terraform/
+**/.terraform/
+
+# Fichiers d'état Terraform locaux et sauvegardes
+*.tfstate
+*.tfstate.*
+
+# Fichiers de planification binaires et journaux de crash Terraform
+*.tfplan
+tfplan
+crash.log
+crash.*.log
+
+# Fichiers pouvant contenir des identifiants, clés ou secrets
+.env
+.env.*
+credentials
+*.pem
+*.key
+*.secret.tfvars
